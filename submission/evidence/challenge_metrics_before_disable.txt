@@ -1,0 +1,1 @@
+{'traffic': 5, 'latency_p50': 2651.0, 'latency_p95': 2651.0, 'latency_p99': 2651.0, 'avg_cost_usd': 0.0024, 'total_cost_usd': 0.0122, 'tokens_in_total': 162, 'tokens_out_total': 779, 'error_breakdown': {}, 'quality_avg': 0.86}
