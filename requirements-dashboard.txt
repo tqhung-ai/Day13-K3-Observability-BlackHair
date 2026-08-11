@@ -1,0 +1,4 @@
+# Dependencies riêng cho dashboard (CP2), không thuộc contract chấm điểm chính trong requirements.txt.
+# Cài bằng: pip install -r requirements-dashboard.txt
+streamlit
+pandas
