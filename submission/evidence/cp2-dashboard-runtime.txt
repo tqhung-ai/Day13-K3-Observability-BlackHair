@@ -1,0 +1,17 @@
+CP2 dashboard runtime verification
+
+Command:
+python -m streamlit.testing.v1 (AppTest) against scripts/dashboard_app.py
+
+Result:
+- dashboard_exceptions=0
+- dashboard_subheaders=6
+- dashboard_metrics=6
+
+The six rendered panels are the six panels required by config/dashboard.yaml:
+Latency, Traffic, Errors, Cost, Tokens, and Quality.
+
+Additional checks after a fresh load test:
+- python scripts/validate_dashboard.py -> HOP LE: 6/6 panel
+- python scripts/validate_logs.py -> Estimated Score: 100/100
+- python -m pytest -q -> 22 passed
