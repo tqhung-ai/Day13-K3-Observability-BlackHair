@@ -4,7 +4,7 @@
 
 - Tên nhóm: BlackHair
 - Repository URL: https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair
-- Commit SHA cuối: `7c095a3` (CP3 visual evidence; commit nộp cuối sẽ là commit sau khi hoàn thiện thông tin báo cáo này)
+- Commit nội dung đã hoàn thiện và kiểm chứng: `89cba40` (SHA HEAD cuối sau cập nhật hành chính report/evidence được nộp riêng trên Codelabs)
 - Thành viên và vai trò:
   - Trần Quốc Hùng (MSSV 2A202601683) — Logging & PII (CP1)
   - Nguyễn Đức Sơn (MSSV 2A202601485) — Tracing & Prompt Version (CP2: traces, prompt v1/v2, label/rollback, dashboard, SLO & alert)
@@ -65,12 +65,12 @@ Với mỗi thành viên, ghi rõ nhiệm vụ và link commit/PR tương ứng.
 
 | Thành viên | Phần việc | Commit/PR | Điều đã học |
 |---|---|---|---|
-| Trần Quốc Hùng (2A202601683) | CP1 — correlation ID middleware, structured-log enrichment, PII scrubbing và error-rate metric | [e2294ff](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/e2294ff) | Contextvars giúp nối log theo request; PII phải được scrub trước khi ghi file. |
+| Trần Quốc Hùng (2A202601683) | CP1 — correlation ID middleware, structured-log enrichment, PII scrubbing và error-rate metric; bonus cost cap, audit log, anomaly automation | [e2294ff](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/e2294ff) · [89cba40](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/89cba40) | Contextvars giúp nối log theo request; PII phải được scrub trước khi ghi file; control-plane và cost anomaly có evidence riêng. |
 | Nguyễn Đức Sơn (2A202601485) | CP2 — prompt v1/v2, label promote/rollback, traces, dashboard 6 panel, SLO/alert/runbook | [771653f](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/771653f) · [61b79b3](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/61b79b3) | Prompt labels liên kết được với trace; dashboard và alert phải đo theo SLO. |
 | Nguyễn Thế Anh (2A202601791) | CP3 — chạy challenge chính thức, instrumentation span retrieval, điều tra Metrics → Traces → Logs và evidence incident | [93e3b44](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/93e3b44) · [7c095a3](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/7c095a3) | Correlation ID và span retrieval cung cấp bằng chứng định vị root cause. |
 
 ## 8. Bonus: Cost optimization, audit log và anomaly automation
 
-- **Cost optimization:** `FakeLLM` giới hạn completion bằng biến cấu hình `MAX_OUTPUT_TOKENS` (mặc định `120`). Khi bật `cost_spike`, cùng 10 request và cùng seed, chi phí giảm từ `$0.0744` xuống `$0.0190` (**-74.46%**), output tokens giảm từ `4,896` xuống `1,200` (**-75.49%**), không có request lỗi. Evidence: `submission/evidence/bonus-cost-comparison.md`, `bonus-cost-before.json`, `bonus-cost-after.json`. Có thể tái lập bằng `python scripts/benchmark_cost.py --max-output-tokens 10000` và `python scripts/benchmark_cost.py --max-output-tokens 120`.
+- **Cost optimization:** `FakeLLM` giới hạn completion bằng biến cấu hình `MAX_OUTPUT_TOKENS` (mặc định `120`). Khi bật `cost_spike`, cùng 10 request và cùng seed, chi phí giảm từ `$0.0744` xuống `$0.0190` (**-74.46%**), output tokens giảm từ `4,896` xuống `1,200` (**-75.49%**), không có request lỗi. Evidence: `submission/evidence/bonus-cost-comparison.md`, `submission/evidence/bonus-cost-before.json`, `submission/evidence/bonus-cost-after.json`, `submission/evidence/bonus-cost-before.png`, `submission/evidence/bonus-cost-after.png`. Có thể tái lập bằng `python scripts/benchmark_cost.py --max-output-tokens 10000` và `python scripts/benchmark_cost.py --max-output-tokens 120`.
 - **Audit log:** `app/audit.py` ghi JSONL tách riêng tại `AUDIT_LOG_PATH` (mặc định `data/audit.jsonl`), chỉ dành cho sự kiện control-plane quan trọng. Hai endpoint incident ghi `incident_enabled`/`incident_disabled`; dữ liệu được scrub trước khi ghi. Evidence: `submission/evidence/bonus-audit.jsonl`.
 - **Custom automation:** `python scripts/detect_anomalies.py` quét `data/logs.jsonl` để phát hiện PII thô, p95 latency vượt ngưỡng dashboard và error rate vượt SLO. Dùng `--fail-on-anomaly` để phù hợp CI/alert hook. Kết quả hiện tại: PII leak `0`, error rate `0.0%`, và cảnh báo latency p95 `4225ms > 3000ms`, đúng với dữ liệu incident lịch sử. Evidence: `submission/evidence/bonus-anomaly-report.json`.
