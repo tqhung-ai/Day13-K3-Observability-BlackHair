@@ -50,9 +50,9 @@
 ## 6. Điều tra challenge
 
 - Challenge ID: `day13-k3-observability-v1` (official incident: `rag_slow`, affected feature: `refund`, latency threshold: 2000ms).
-- Triệu chứng từ metrics: 5 request chính thức; p50=3773ms, p95=3971ms và p99=3971ms, đều vượt ngưỡng 2000ms. Error rate=0.0%, quality_avg=0.86. Evidence: `submission/evidence/cp3-challenge-metrics.json`.
-- Trace ID liên quan: `25b2f0c28eb0a1c41d7419475cdf85ea` (session `k3-challenge-s01`, correlation ID `req-08f44e6f`). Child span `rag_retrieve` mất 2.509s, có `rag_slow_enabled=true`; 5 trace và span tương ứng ở `submission/evidence/cp3-trace-analysis.md`.
-- Log line/correlation ID liên quan: `req-08f44e6f` liên kết event `request_received` với `response_sent` latency=3971ms, feature `refund`, session `k3-challenge-s01`; log đã che PII ở `submission/evidence/cp3-challenge-log-correlation.jsonl`.
+- Triệu chứng từ metrics: 5 request chính thức; p50=3773ms, p95=3971ms và p99=3971ms, đều vượt ngưỡng 2000ms. Error rate=0.0%, quality_avg=0.86. Evidence snapshot ngay sau challenge: `submission/evidence/cp3-challenge-metrics.json`. Ảnh `submission/evidence/cp3-metrics.png` là dashboard cửa sổ 180 phút (bao gồm các request trước đó), nên p95 hiển thị 4808ms; vẫn cho thấy vi phạm SLO rõ ràng.
+- Trace ID liên quan: `25b2f0c28eb0a1c41d7419475cdf85ea` (session `k3-challenge-s01`, correlation ID `req-08f44e6f`). Child span `rag_retrieve` mất 2.509s, có `rag_slow_enabled=true`; 5 trace và span tương ứng ở `submission/evidence/cp3-trace-analysis.md`, ảnh waterfall `submission/evidence/cp3-trace-waterfall.png`.
+- Log line/correlation ID liên quan: control log `incident_enabled` xác nhận `rag_slow` được bật lúc 08:44:07Z; sau đó `req-08f44e6f` liên kết event `request_received` với `response_sent` latency=3971ms, feature `refund`, session `k3-challenge-s01`. Evidence log đã che PII: `submission/evidence/cp3-challenge-log-correlation.jsonl`; ảnh `submission/evidence/cp3-root-cause-log.png`.
 - Root cause: incident chính thức `rag_slow` khiến `app/mock_rag.py:retrieve()` gọi `time.sleep(2.5)`. Trace khoanh vùng trực tiếp span retrieval, còn log chứng minh tất cả request `refund` bị ảnh hưởng.
 - Fix action: đã tắt incident sau khi thu evidence bằng `python scripts/inject_incident.py --disable`; API health xác nhận `rag_slow=false`.
 - Preventive measure: theo dõi latency retrieval theo feature, alert khi p95 vượt SLO, đặt timeout/circuit breaker cho vector store, và tiếp tục dùng correlation ID để nối Metrics → Traces → Logs.
