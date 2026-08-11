@@ -1,0 +1,12 @@
+{
+  "command": "python scripts/detect_anomalies.py",
+  "records_analyzed": 219,
+  "pii_leak_lines": 0,
+  "latency_p95_ms": 4225.0,
+  "latency_slo_ms": 3000.0,
+  "error_rate_pct": 0.0,
+  "error_rate_slo_pct": 2.0,
+  "alerts": [
+    "latency_p95_exceeds_slo"
+  ]
+}

@@ -1,0 +1,4 @@
+{"ts": "2026-08-11T09:57:36.775698Z", "event": "incident_enabled", "details": {"incident": "cost_spike"}}
+{"ts": "2026-08-11T09:57:38.327220Z", "event": "incident_disabled", "details": {"incident": "cost_spike"}}
+{"ts": "2026-08-11T09:57:39.909102Z", "event": "incident_enabled", "details": {"incident": "cost_spike"}}
+{"ts": "2026-08-11T09:57:41.460608Z", "event": "incident_disabled", "details": {"incident": "cost_spike"}}

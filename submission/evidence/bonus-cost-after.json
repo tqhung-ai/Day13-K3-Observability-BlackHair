@@ -1,0 +1,10 @@
+{
+  "command": "python scripts/benchmark_cost.py --max-output-tokens 120",
+  "scenario": "cost_spike",
+  "seed": 20260811,
+  "max_output_tokens": 120,
+  "requests": 10,
+  "all_status_200": true,
+  "total_cost_usd": 0.019,
+  "tokens_out_total": 1200
+}
