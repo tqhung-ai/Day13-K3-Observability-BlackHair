@@ -1,0 +1,1 @@
+{"service": "api", "payload": {"message_preview": "What is your refund policy? My email is [REDACTED_EMAIL]"}, "event": "request_received", "feature": "qa", "correlation_id": "req-acaec11e", "model": "claude-sonnet-4-5", "session_id": "s01", "env": "dev", "user_id_hash": "2055254ee30a", "level": "info", "ts": "2026-08-11T03:36:03.559737Z"}

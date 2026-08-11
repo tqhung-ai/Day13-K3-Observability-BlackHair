@@ -9,15 +9,16 @@
 
 ## 2. Kết quả kỹ thuật
 
-- Điểm `validate_logs.py`:
+- Điểm `validate_logs.py`: 30/100
+- Điểm sau CP1: 100/100 — `submission/evidence/cp1-validator-100.png`
 - Tổng số traces:
-- Số PII leak còn lại:
+- Số PII leak còn lại: 0
 - Link/đường dẫn dashboard:
 
 ## 3. Logging và tracing
 
-- Evidence correlation ID:
-- Evidence PII redaction:
+- Evidence correlation ID: `submission/evidence/cp1-correlation-redaction.png`
+- Evidence PII redaction: `submission/evidence/cp1-correlation-redaction.png`
 - Evidence trace waterfall:
 - Giải thích một span đáng chú ý:
 
