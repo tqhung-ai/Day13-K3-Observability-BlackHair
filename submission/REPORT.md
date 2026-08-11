@@ -2,16 +2,18 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm:
+- Tên nhóm: BlackHair
 - Repository URL: https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair
-- Commit SHA cuối:
+- Commit SHA cuối: `7c095a3` (CP3 visual evidence; commit nộp cuối sẽ là commit sau khi hoàn thiện thông tin báo cáo này)
 - Thành viên và vai trò:
+  - Trần Quốc Hùng (MSSV 2A202601683) — Logging & PII (CP1)
   - Nguyễn Đức Sơn (MSSV 2A202601485) — Tracing & Prompt Version (CP2: traces, prompt v1/v2, label/rollback, dashboard, SLO & alert)
+  - Nguyễn Thế Anh (MSSV 2A202601791) — Challenge investigation (CP3)
 
 ## 2. Kết quả kỹ thuật
 
-- Điểm `validate_logs.py`: 30/100
-- Điểm sau CP1: 100/100 — `submission/evidence/cp1-validator-100.png`
+- Điểm baseline CP0 (`validate_logs.py`): 30/100
+- Điểm `validate_logs.py` cuối: 100/100 — `submission/evidence/cp1-validator-100.png`
 - Tổng số traces: ≥10 (danh sách trace và metadata hiển thị trong `submission/evidence/cp2-trace-production-v1.png`; chỉ mục evidence: `submission/evidence/cp2-trace-evidence.md`)
 - Số PII leak còn lại: 0
 - Link/đường dẫn dashboard: `scripts/dashboard_app.py` (Streamlit, chạy `streamlit run scripts/dashboard_app.py`, mở `http://localhost:8501`)
@@ -42,7 +44,7 @@
 - Kết quả `validate_dashboard.py`: `HỢP LỆ: 6/6 panel có trong dashboard contract.`
 - Evidence dashboard: Streamlit app tại `scripts/dashboard_app.py`, đọc trực tiếp `data/logs.jsonl`, hiển thị đúng 6 panel (Latency p50/p95/p99, Traffic, Errors, Cost, Tokens, Quality) theo `config/dashboard.yaml`, có time range slider (mặc định 60 phút) và badge đạt/vi phạm threshold cho từng panel. Ảnh: `submission/evidence/cp2-dashboard-panels-1to3.png` (Latency/Traffic/Errors) và `submission/evidence/cp2-dashboard-panels-4to6.png` (Cost/Tokens/Quality). Runtime đã được kiểm chứng lại: `AppTest` render 6 subheaders và 6 metrics, không có exception (`submission/evidence/cp2-dashboard-runtime.txt`). Đã test incident: bật `python scripts/inject_incident.py --scenario rag_slow`, chạy `python scripts/load_test.py --concurrency 5`, latency trung bình mỗi request tăng từ ~1.1s lên ~2.65s (p95=2652ms, gần sát ngưỡng SLO 3000ms), sau đó tắt incident (`--disable`). Ảnh chụp được lưu ngay sau khi tắt incident nên vẫn còn phản ánh phần dữ liệu tăng cao trong cửa sổ 60 phút.
 - SLO đã chọn và lý do: giữ nguyên 4 SLI trong `config/slo.yaml` — latency_p95_ms ≤ 3000 (đúng threshold dashboard), error_rate_pct ≤ 2%, daily_cost_usd ≤ 2.5, quality_score_avg ≥ 0.75 — vì đây là 4 khía cạnh trực tiếp ảnh hưởng trải nghiệm người dùng (tốc độ, độ tin cậy, chi phí vận hành, chất lượng câu trả lời).
-- Alert rules và runbook: 3 alert trong `config/alert_rules.yaml`, chi tiết điều kiện/mitigation/owner trong `docs/alerts.md`:
+- Alert rules và runbook: 3 alert trong `config/alert_rules.yaml`, chi tiết điều kiện/mitigation/owner trong `docs/alerts.md`; evidence: `submission/evidence/cp2-alerts-runbook.md`:
   1. `HighLatencyP95` (critical) — p95 latency > 3000ms trong 5 phút.
   2. `ElevatedErrorRate` (critical) — error rate > 2% trong 5 phút.
   3. `CostBudgetBurn` (warning) — cost tích lũy vượt tốc độ ngân sách ngày trong cửa sổ 60 phút.
@@ -63,4 +65,6 @@ Với mỗi thành viên, ghi rõ nhiệm vụ và link commit/PR tương ứng.
 
 | Thành viên | Phần việc | Commit/PR | Điều đã học |
 |---|---|---|---|
-| Nguyễn Đức Sơn (2A202601485) | CP2 — tạo prompt `day13-chat` v1/v2 trên Langfuse, chạy so sánh label baseline/candidate, promote + rollback label `production`, sinh ≥10 trace có metadata, xây dashboard Streamlit 6 panel từ `data/logs.jsonl`, test runtime bằng incident `rag_slow`, viết SLO/alert runbook (`docs/alerts.md`, `config/alert_rules.yaml`) | (điền commit SHA sau khi commit) | Cách Langfuse quản lý prompt version/label qua SDK (`create_prompt`, `update_prompt`), sự khác biệt giữa latency đo phía client (round-trip) và latency đo phía server (log), và cách đọc percentile/threshold để đánh giá SLO. |
+| Trần Quốc Hùng (2A202601683) | CP1 — correlation ID middleware, structured-log enrichment, PII scrubbing và error-rate metric | [e2294ff](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/e2294ff) | Contextvars giúp nối log theo request; PII phải được scrub trước khi ghi file. |
+| Nguyễn Đức Sơn (2A202601485) | CP2 — prompt v1/v2, label promote/rollback, traces, dashboard 6 panel, SLO/alert/runbook | [771653f](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/771653f) · [61b79b3](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/61b79b3) | Prompt labels liên kết được với trace; dashboard và alert phải đo theo SLO. |
+| Nguyễn Thế Anh (2A202601791) | CP3 — chạy challenge chính thức, instrumentation span retrieval, điều tra Metrics → Traces → Logs và evidence incident | [93e3b44](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/93e3b44) · [7c095a3](https://github.com/tqhung-ai/Day13-K3-Observability-BlackHair/commit/7c095a3) | Correlation ID và span retrieval cung cấp bằng chứng định vị root cause. |
