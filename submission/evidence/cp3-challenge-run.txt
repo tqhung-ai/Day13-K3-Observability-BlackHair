@@ -1,0 +1,13 @@
+CP3 official challenge run
+
+Challenge: day13-k3-observability-v1 | Cohort: K3
+Incident enabled: rag_slow
+Concurrency: 5
+
+[200] req-feb17e07 | refund | 11938.4ms
+[200] req-0ed48692 | refund | 19695.7ms
+[200] req-7ce67202 | refund | 19697.1ms
+[200] req-85d37fee | refund | 19697.5ms
+[200] req-08f44e6f | refund | 19700.1ms
+
+Incident disabled: rag_slow
